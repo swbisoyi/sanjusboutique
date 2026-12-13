@@ -27,6 +27,10 @@
       --font-display: 'Sora', Segoe UI, sans-serif;
       --font-body: 'Inter', Segoe UI, sans-serif;
     }
+    .hero__why-title { font-family: var(--font-display); font-weight: 600; font-size: 1.1em; color: var(--color-ink); margin: 0 0 10px; }
+    .hero__why-list { list-style: none; counter-reset: why; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .hero__why-list li { counter-increment: why; display: flex; align-items: baseline; gap: 10px; }
+    .hero__why-list li::before { content: counter(why); flex: none; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--color-surface-tint-2); color: var(--color-primary); font-weight: 600; font-size: 0.85em; display: inline-grid; place-items: center; transform: translateY(-1px); }
   </style>
 </head>
 <body class="theme-corporate arch-retail hero-editorial" data-docid="080PXX80.XX80.240123122051.Z9V7">
@@ -61,7 +65,15 @@
       <p class="hero__eyebrow"><span data-edit="identity.categoryLabel" data-edit-kind="category" data-options="[&#34;Tailors&#34;,&#34;Saree Retailers&#34;,&#34;Women Readymade Garment Retailers&#34;,&#34;Women Boutiques&#34;,&#34;Tailors For Alteration&#34;,&#34;Readymade Saree Retailers&#34;,&#34;Salwar Kameez Retailers&#34;,&#34;Night Gown Retailers&#34;,&#34;Women Readymade Garment Wholesalers-All&#34;,&#34;Women Readymade Garment Retailers-All&#34;]" data-city-shown="1" data-custom="0">Tailors</span><span class="hero__eyebrow-city"> &middot; Bhartiya City, Bangalore</span></p>
       <p class="hero__name hero__name--upper" data-edit="identity.displayName" data-edit-kind="name" data-case="upper" data-shown="1" data-custom="0">NEW SANJU DESIGNER BOUTIQUE</p>
       <h1 data-edit="hero.headline">Get all types stitchings done in 24 hrs</h1>
-      <p class="hero__sub" data-edit="hero.subheadline">Explore a curated collection of sarees, salwar kameez, and readymade garments designed to make every woman feel confident and stylish.</p>
+      <div class="hero__sub hero__why" data-edit="hero.subheadline">
+        <p class="hero__why-title">Why Choose us ?</p>
+        <ol class="hero__why-list">
+          <li>20+ Years Experienced Tailor</li>
+          <li>Changing room available (to check fittings instantly)</li>
+          <li>Best price in entire Bhartiya city</li>
+          <li>Home Delivery available</li>
+        </ol>
+      </div>
       <div class="hero__actions">
         <a href="#contact" class="btn btn--primary"><span data-edit="ctaBand.button">Send Enquiry</span> <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
 </a>
