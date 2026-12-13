@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Sanju Designer Boutique | Tailors in Bangalore</title>
   <meta name="description" content="Explore a curated collection of sarees, salwar kameez, and readymade garments designed to make every woman feel confident and stylish." />
-  <link rel="icon" href="data:,">
+  <link rel="icon" type="image/png" href="/images/favicon.png" />
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
   <link rel="canonical" href="https://sanjusboutique.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sanjusboutique.com/" />
@@ -47,6 +48,9 @@
     .hero__copy { container-type: inline-size; }
     #top h1 { font-size: clamp(1.5rem, 7.6cqi, 2.75rem); }
     .gallery__item { aspect-ratio: 1 / 1; }
+    .nav__logo { display: block; height: 52px; width: auto; border: 0; border-radius: 0; background: none; box-shadow: none; }
+    .site-footer__logo { display: block; width: 64px; height: 64px; margin-bottom: 10px; border: 0; border-radius: 50%; background: none; box-shadow: none; }
+    @media (max-width: 640px) { .nav__logo { height: 42px; } }
     .hero__tile--qr { background-color: #fff; background-size: contain; cursor: zoom-in; }
     .icon--wa { width: 1.5em; height: 1.5em; flex: none; display: inline-block; vertical-align: middle; }
     .offer-card img { height: auto; }
@@ -62,8 +66,7 @@
 <header class="nav" id="site-nav">
   <div class="nav__inner">
     <a href="#top" class="nav__brand">
-      <span class="nav__mark">NS</span>
-      <span class="nav__brand-text">New Sanju Designer Boutique</span>
+      <img class="nav__logo" src="/images/logo.png" width="600" height="211" alt="Sanju's Boutique" />
     </a>
 
     <nav class="nav__links" id="nav-links">
@@ -752,7 +755,7 @@ Night Gown Retailers</span>
 <footer class="site-footer">
   <div class="site-footer__inner">
     <div class="site-footer__col">
-      <span class="nav__mark">NS</span>
+      <img class="site-footer__logo" src="/images/logo-mark.png" width="192" height="192" alt="Sanju's Boutique" />
       <p class="site-footer__name">New Sanju Designer Boutique</p>
       <p class="site-footer__category">Tailors</p>
       
