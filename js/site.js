@@ -60,26 +60,41 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Gallery lightbox
-  const galleryRoot = document.getElementById('lightbox-gallery');
-  if (galleryRoot) {
-    const images = Array.from(galleryRoot.querySelectorAll('img')).map((img) => img.src);
-    const lightbox = document.getElementById('lightbox');
+  // Lightbox: every photo (top photos + gallery) opens full size, with prev/next across all of them
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox) {
     const lightboxImage = document.getElementById('lightbox-image');
+    const heroTiles = Array.from(document.querySelectorAll('#top .hero__tile'));
+    const urlOf = (el) => { const m = (el.style.backgroundImage || '').match(/url\(["']?(.*?)["']?\)/); return m ? m[1] : null; };
+    const heroImages = heroTiles.map(urlOf);
+    const galleryRoot = document.getElementById('lightbox-gallery');
+    const galleryImages = galleryRoot ? Array.from(galleryRoot.querySelectorAll('img')).map((img) => img.src) : [];
+    const images = heroImages.filter(Boolean).concat(galleryImages);
     let currentIndex = 0;
 
     const show = (index) => {
       currentIndex = (index + images.length) % images.length;
       lightboxImage.src = images[currentIndex];
     };
+    const open = (index) => {
+      show(index);
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
 
-    galleryRoot.querySelectorAll('.gallery__item').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        show(Number(btn.dataset.index));
-        lightbox.hidden = false;
-        document.body.style.overflow = 'hidden';
-      });
+    let heroIndex = 0;
+    heroTiles.forEach((tile, i) => {
+      if (!heroImages[i]) return;
+      const idx = heroIndex++;
+      tile.addEventListener('click', (e) => { e.preventDefault(); open(idx); });
+      tile.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(idx); } });
     });
+    const offset = heroIndex;
+    if (galleryRoot) {
+      galleryRoot.querySelectorAll('.gallery__item').forEach((btn) => {
+        btn.addEventListener('click', () => open(offset + Number(btn.dataset.index)));
+      });
+    }
 
     const close = () => {
       lightbox.hidden = true;
