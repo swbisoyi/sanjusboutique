@@ -60,54 +60,6 @@
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Open / closed status, worked out live from the hours table (shop time = India)
-  (function () {
-    const table = document.querySelector('.hours-table');
-    const targets = document.querySelectorAll('.hero__badges .badge--open, .hero__badges .badge--closed, .hours-status');
-    if (!table || !targets.length) return;
-    const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const hours = {};
-    table.querySelectorAll('tr').forEach((tr) => {
-      const cells = tr.querySelectorAll('td');
-      if (cells.length < 2) return;
-      const m = cells[1].textContent.match(/(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/);
-      hours[cells[0].textContent.trim()] = m ? [ +m[1] * 60 + +m[2], +m[3] * 60 + +m[4] ] : null;
-    });
-    const fmt = (mins) => {
-      const h = Math.floor(mins / 60), mm = mins % 60, ap = h >= 12 ? 'PM' : 'AM';
-      return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0') + ' ' + ap;
-    };
-    const update = () => {
-      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'long', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
-      const get = (t) => parts.find((p) => p.type === t).value;
-      const today = DAYS.indexOf(get('weekday'));
-      const now = (+get('hour') % 24) * 60 + +get('minute');
-      const span = hours[DAYS[today]];
-      let open = false, text;
-      if (span && now >= span[0] && now < span[1]) {
-        open = true;
-        text = 'Open now · Closes ' + fmt(span[1]);
-      } else if (span && now < span[0]) {
-        text = 'Closed now · Opens ' + fmt(span[0]);
-      } else {
-        text = 'Closed now';
-        for (let i = 1; i <= 7; i++) {
-          const d = DAYS[(today + i) % 7], s = hours[d];
-          if (s) { text += ' · Opens ' + (i === 1 ? 'tomorrow' : d.slice(0, 3)) + ' ' + fmt(s[0]); break; }
-        }
-      }
-      targets.forEach((el) => {
-        const isBadge = el.classList.contains('badge');
-        const base = isBadge ? 'badge' : 'hours-status';
-        el.classList.toggle(base + '--open', open);
-        el.classList.toggle(base + '--closed', !open);
-        el.innerHTML = '<span class="dot"></span>' + text;
-      });
-    };
-    update();
-    setInterval(update, 60000);
-  })();
-
   // Lightbox: every photo (top photos + gallery) opens full size, with prev/next across all of them
   const lightbox = document.getElementById('lightbox');
   if (lightbox) {
