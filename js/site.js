@@ -72,15 +72,32 @@
     const images = heroImages.filter(Boolean).concat(galleryImages);
     let currentIndex = 0;
 
+    let single = false; // true while one stand-alone image (the catalogue) is shown, no prev/next
+    const navButtons = lightbox.querySelectorAll('.lightbox__nav');
+    const setSingle = (on) => { single = on; navButtons.forEach((b) => { b.hidden = on; }); };
     const show = (index) => {
+      if (single) return;
       currentIndex = (index + images.length) % images.length;
       lightboxImage.src = images[currentIndex];
+      lightboxImage.alt = '';
     };
     const open = (index) => {
+      setSingle(false);
       show(index);
       lightbox.hidden = false;
       document.body.style.overflow = 'hidden';
     };
+    const openSingle = (src, alt) => {
+      setSingle(true);
+      lightboxImage.src = src;
+      lightboxImage.alt = alt || '';
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+    };
+    const catalogueBtn = document.getElementById('catalogue-btn');
+    if (catalogueBtn) {
+      catalogueBtn.addEventListener('click', (e) => { e.preventDefault(); openSingle(catalogueBtn.getAttribute('href'), catalogueBtn.dataset.alt); });
+    }
 
     let heroIndex = 0;
     heroTiles.forEach((tile, i) => {

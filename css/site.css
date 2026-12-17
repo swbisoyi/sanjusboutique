@@ -312,6 +312,10 @@ a { color: var(--color-primary); text-decoration: none; }
   padding: 40px;
 }
 .lightbox[hidden] { display: none; }
+.lightbox__nav[hidden] { display: none; }
+/* Hero buttons: WhatsApp, Catalogue, Directions fit one row on a laptop */
+#top .hero__actions { gap: 10px; }
+#top .hero__actions .btn { padding-left: 20px; padding-right: 20px; flex: 1 1 auto; justify-content: center; }
 .lightbox__image { max-width: 90vw; max-height: 85vh; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); }
 .lightbox__close, .lightbox__nav {
   position: absolute;
