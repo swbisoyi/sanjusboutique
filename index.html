@@ -136,6 +136,20 @@
       .hero__tile { min-height: 0; aspect-ratio: 1 / 1; }
       .hero__tile--0 { grid-column: 1 / 3; grid-row: auto; min-height: 0; }
     }
+      .rate-strip { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 18px; }
+    .rate-card { display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 4px 14px rgba(19,28,46,.08); text-decoration: none; color: var(--color-ink); transition: transform .15s, box-shadow .15s; }
+    .rate-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(19,28,46,.14); }
+    .rate-card__logo { display: flex; align-items: center; justify-content: center; min-width: 34px; }
+    .rate-card__g { width: 32px; height: 32px; }
+    .rate-card__jd { width: 78px; height: auto; display: block; }
+    .rate-card__body { display: flex; flex-direction: column; line-height: 1.15; }
+    .rate-card__top { display: flex; align-items: center; gap: 6px; }
+    .rate-card__num { font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; }
+    .rate-card__stars { position: relative; display: inline-block; color: #d1d5db; font-size: 1.05rem; letter-spacing: 1px; line-height: 1; }
+    .rate-card__stars > span { position: absolute; left: 0; top: 0; overflow: hidden; white-space: nowrap; color: #f59e0b; }
+    .rate-card__meta { font-size: .8rem; color: #4b5563; margin-top: 3px; }
+    @media (max-width: 640px) { .rate-strip { gap: 10px; } .rate-card { flex: 1 1 0; min-width: 0; flex-direction: column; gap: 6px; padding: 10px 8px; text-align: center; } .rate-card__logo { height: 26px; } .rate-card__g { width: 24px; height: 24px; } .rate-card__jd { width: 84px; } .rate-card__body { align-items: center; } .rate-card__num { font-size: 1.25rem; } .rate-card__stars { font-size: .9rem; } .rate-card__meta { white-space: nowrap; } }
+
   </style>
 </head>
 <body class="theme-corporate arch-retail hero-editorial" data-docid="080PXX80.XX80.240123122051.Z9V7">
@@ -168,6 +182,10 @@
     <div class="hero__copy reveal">
       <p class="hero__eyebrow"><span data-edit="identity.categoryLabel" data-edit-kind="category" data-options="[&#34;Tailors&#34;,&#34;Saree Retailers&#34;,&#34;Women Readymade Garment Retailers&#34;,&#34;Women Boutiques&#34;,&#34;Tailors For Alteration&#34;,&#34;Readymade Saree Retailers&#34;,&#34;Salwar Kameez Retailers&#34;,&#34;Night Gown Retailers&#34;,&#34;Women Readymade Garment Wholesalers-All&#34;,&#34;Women Readymade Garment Retailers-All&#34;]" data-city-shown="1" data-custom="0">Boutique, Tailors</span><span class="hero__eyebrow-city"> &middot; Bhartiya City, Bangalore</span></p>
       <h1 data-edit="hero.headline">Get all types stitchings done in 24 hrs</h1>
+      <div class="rate-strip" aria-label="Customer ratings">
+        <a class="rate-card" href="https://maps.google.com/?cid=1461390843759748772" target="_blank" rel="noopener" aria-label="Rated 4.4 out of 5 on Google from 18 reviews"><span class="rate-card__logo"><svg class="rate-card__g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span><span class="rate-card__body"><span class="rate-card__top"><strong class="rate-card__num">4.4</strong><span class="rate-card__stars" aria-hidden="true"><span style="width:88.0%">★★★★★</span>★★★★★</span></span><span class="rate-card__meta">Google &middot; 18 reviews</span></span></a>
+        <a class="rate-card" href="https://www.justdial.com/Bangalore/Sanjus-Boutique-Near-Bharitya-Mall-Bhartiya-City/080PXX80-XX80-260916145300-X8E1_BZDET" target="_blank" rel="noopener" aria-label="Rated 4.5 out of 5 on Justdial from 19 ratings"><span class="rate-card__logo"><img class="rate-card__jd" src="https://akam.cdn.jdmagicbox.com/images/icontent/jdrwd/jdlogosvg.svg" width="102" height="25" alt="Justdial" /></span><span class="rate-card__body"><span class="rate-card__top"><strong class="rate-card__num">4.5</strong><span class="rate-card__stars" aria-hidden="true"><span style="width:90.0%">★★★★★</span>★★★★★</span></span><span class="rate-card__meta">Justdial &middot; 19 ratings</span></span></a>
+      </div>
       <div class="hero__sub hero__why" data-edit="hero.subheadline">
         <p class="hero__why-title">Why Choose us ?</p>
         <ol class="hero__why-list">
@@ -184,8 +202,6 @@
       </div>
       <div class="hero__badges hero__badges--dark">
         <span class="badge badge--open"><span class="dot"></span>Open now</span>
-        <span class="badge"><svg class="icon icon--star icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 6.91-1.01L12 2Z"/></svg>
- 4.2 &middot; 47 reviews</span>
         <span class="badge"><svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.5 8.5 8 11 4.5-2.5 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
  Verified</span>
       </div>
@@ -273,7 +289,7 @@
         <span class="feature-card__icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12M15 5.9 14 10h5.8a2 2 0 0 1 2 2.3l-1.4 7a2 2 0 0 1-2 1.7H7V10l4.5-8a2.5 2.5 0 0 1 3.5 3.9Z"/></svg>
 </span>
         <h3 data-edit="highlights.items.0.title">Trusted local service</h3>
-        <p data-edit="highlights.items.0.description">We maintain a 4.2 rating from 47 customer ratings on Justdial.</p>
+        <p data-edit="highlights.items.0.description">Rated 4.4 on Google and 4.5 on Justdial by our customers.</p>
         
       </article>
       
