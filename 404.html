@@ -137,6 +137,13 @@
     .hero__tile--video:hover .hero__play, .hero__tile--video:focus-visible .hero__play { transform: translate(-50%, -50%) scale(1.08); }
     .hero__vtime { position: absolute; right: 8px; bottom: 8px; z-index: 1; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,.6); font-size: .75rem; font-weight: 600; line-height: 1.4; }
     @media (max-width: 640px) { .hero__play { width: 46px; height: 46px; } .hero__play svg { width: 22px; height: 22px; } }
+    /* About: Paytm UPI QR card, opens full size in the lightbox */
+    .upi-card { display: inline-flex; align-items: center; gap: 14px; margin: 4px 0 16px; padding: 10px 16px 10px 10px; max-width: 100%; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; box-shadow: 0 4px 14px rgba(19,28,46,.08); color: var(--color-ink); text-decoration: none; cursor: zoom-in; transition: transform .15s, box-shadow .15s; }
+    .upi-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(19,28,46,.14); }
+    .upi-card__qr { flex: none; width: 96px; height: 96px; border-radius: 8px; border: 1px solid #e5e7eb; }
+    .upi-card__text { display: flex; flex-direction: column; gap: 3px; font-size: .85rem; line-height: 1.35; color: #4b5563; }
+    .upi-card__text strong { font-family: var(--font-display); font-size: 1rem; color: var(--color-ink); }
+    .upi-card__hint { font-size: .75rem; font-weight: 600; color: var(--color-primary); }
     .badge--open { color: #15803d !important; } .badge--open .dot { background: #15803d; }
     .badge--closed .dot { background: #b91c1c; }
     .icon--wa { width: 1.5em; height: 1.5em; flex: none; display: inline-block; vertical-align: middle; }
@@ -625,7 +632,8 @@ Night Gown Retailers</span>
 
         
         <p class="about__payments"><svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2Z"/><path d="M20 7V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v2"/><path d="M18 13h.01"/></svg>
- Accepts Cash</p>
+ Accepts Cash &amp; UPI</p>
+        <a class="upi-card" id="upi-qr" href="/images/paytm-qr.jpg" data-alt="Paytm UPI QR code for Sanju's Boutique" aria-label="Pay by UPI: open the Paytm QR code full size"><img class="upi-card__qr" src="/images/paytm-qr-thumb.jpg" width="120" height="120" alt="" loading="lazy" /><span class="upi-card__text"><strong>Pay by UPI</strong><span>Scan with Paytm, Google Pay, PhonePe or any UPI app</span><span class="upi-card__hint">Tap to enlarge</span></span></a>
         
 
         
@@ -911,7 +919,7 @@ Night Gown Retailers</span>
 
 
 <script src="/js/booking.js"></script>
-<script src="/js/site.js?v=4"></script>
+<script src="/js/site.js?v=5"></script>
 
 </body>
 </html>

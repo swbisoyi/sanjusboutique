@@ -119,6 +119,9 @@
       tile.addEventListener('click', (e) => { e.preventDefault(); openVideo(tile.dataset.video, tile.getAttribute('aria-label')); });
     });
 
+    const upiQr = document.getElementById('upi-qr');
+    if (upiQr) upiQr.addEventListener('click', (e) => { e.preventDefault(); openSingle(upiQr.getAttribute('href'), upiQr.dataset.alt); });
+
     let heroIndex = 0;
     heroTiles.forEach((tile, i) => {
       if (!heroImages[i]) return;
