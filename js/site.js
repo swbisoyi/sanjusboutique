@@ -1,4 +1,20 @@
 (function () {
+  // Offers with an end date (data-until="YYYY-MM-DD", India time): once that day is over the poster is
+  // removed, or swapped for the data-after picture, so the site never shows an expired offer
+  const now = Date.now();
+  document.querySelectorAll('[data-until]').forEach((el) => {
+    if (now <= new Date(el.dataset.until + 'T23:59:59+05:30').getTime()) return;
+    if (el.dataset.after) el.style.backgroundImage = "url('" + el.dataset.after + "')";
+    else el.remove();
+  });
+  document.querySelectorAll('#lightbox-gallery .gallery__item').forEach((btn, i) => { btn.dataset.index = String(i); });
+
+  // "Enquire" on a collection card picks that collection in the enquiry form
+  const serviceSelect = document.getElementById('f-service');
+  document.querySelectorAll('[data-service]').forEach((link) => {
+    link.addEventListener('click', () => { if (serviceSelect) serviceSelect.value = link.dataset.service; });
+  });
+
   // Sticky nav shadow + mobile menu
   const nav = document.getElementById('site-nav');
   const navToggle = document.getElementById('nav-toggle');
