@@ -9,6 +9,23 @@
   });
   document.querySelectorAll('#lightbox-gallery .gallery__item').forEach((btn, i) => { btn.dataset.index = String(i); });
 
+  // Google Analytics events (does nothing until the Analytics tag is on the page): which buttons people tap
+  const track = (name, params) => { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); };
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('a, button');
+    if (!el) return;
+    const href = el.getAttribute('href') || '';
+    const place = el.closest('.action-bar') ? 'bottom_bar' : (el.closest('section, header, footer') || {}).id || el.closest('footer') && 'footer' || 'page';
+    if (href.startsWith('tel:')) track('call_click', { place });
+    else if (href.includes('wa.me/')) track('whatsapp_click', { place });
+    else if (href.includes('google.com/maps')) track('directions_click', { place });
+    else if (href.includes('youtube.com')) track('youtube_click', { place });
+    else if (el.id === 'catalogue-btn') track('catalogue_open', { place });
+    else if (el.id === 'upi-qr') track('upi_qr_open', { place });
+    else if (el.dataset.video) track('video_play', { video: el.dataset.video.split('/').pop() });
+    else if (el.dataset.service) track('enquire_click', { service: el.dataset.service });
+  });
+
   // "Enquire" on a collection card picks that collection in the enquiry form
   const serviceSelect = document.getElementById('f-service');
   document.querySelectorAll('[data-service]').forEach((link) => {
@@ -340,6 +357,7 @@
         if (f.email) lines.push('Email: ' + f.email.trim());
         if (f.service) lines.push('Interested in: ' + f.service);
         if (f.message) lines.push('Message: ' + f.message.trim());
+        track('generate_lead', { method: 'whatsapp_form', service: f.service || '' });
         window.open('https://wa.me/' + form.dataset.whatsapp + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
         status.textContent = 'Opening WhatsApp to send your enquiry...';
         status.className = 'form-status success';
