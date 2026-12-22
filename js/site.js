@@ -97,6 +97,8 @@
     const catalogueBtn = document.getElementById('catalogue-btn');
     if (catalogueBtn) {
       catalogueBtn.addEventListener('click', (e) => { e.preventDefault(); openSingle(catalogueBtn.getAttribute('href'), catalogueBtn.dataset.alt); });
+      // sanjusboutique.com/#catalogue (ad sitelink) opens the price list straight away
+      if (location.hash === '#catalogue') openSingle(catalogueBtn.getAttribute('href'), catalogueBtn.dataset.alt);
     }
 
     let heroIndex = 0;
