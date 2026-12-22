@@ -64,7 +64,8 @@
   const lightbox = document.getElementById('lightbox');
   if (lightbox) {
     const lightboxImage = document.getElementById('lightbox-image');
-    const heroTiles = Array.from(document.querySelectorAll('#top .hero__tile'));
+    const heroTiles = Array.from(document.querySelectorAll('#top .hero__tile:not(.hero__tile--video)'));
+    const lightboxVideo = document.getElementById('lightbox-video');
     const urlOf = (el) => { const m = (el.style.backgroundImage || '').match(/url\(["']?(.*?)["']?\)/); return m ? m[1] : null; };
     const heroImages = heroTiles.map(urlOf);
     const galleryRoot = document.getElementById('lightbox-gallery');
@@ -101,6 +102,23 @@
       if (location.hash === '#catalogue') openSingle(catalogueBtn.getAttribute('href'), catalogueBtn.dataset.alt);
     }
 
+    // Hero video tiles play in the lightbox (the file loads only on tap)
+    const openVideo = (src, label) => {
+      if (!lightboxVideo) return;
+      setSingle(true);
+      lightboxImage.hidden = true;
+      lightboxVideo.hidden = false;
+      lightboxVideo.src = src;
+      lightboxVideo.setAttribute('aria-label', label || '');
+      lightbox.hidden = false;
+      document.body.style.overflow = 'hidden';
+      const p = lightboxVideo.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    document.querySelectorAll('#top .hero__tile--video').forEach((tile) => {
+      tile.addEventListener('click', (e) => { e.preventDefault(); openVideo(tile.dataset.video, tile.getAttribute('aria-label')); });
+    });
+
     let heroIndex = 0;
     heroTiles.forEach((tile, i) => {
       if (!heroImages[i]) return;
@@ -116,6 +134,13 @@
     }
 
     const close = () => {
+      if (lightboxVideo && !lightboxVideo.hidden) {
+        lightboxVideo.pause();
+        lightboxVideo.removeAttribute('src');
+        lightboxVideo.load();
+        lightboxVideo.hidden = true;
+        lightboxImage.hidden = false;
+      }
       lightbox.hidden = true;
       document.body.style.overflow = '';
     };

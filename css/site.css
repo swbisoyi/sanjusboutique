@@ -317,6 +317,8 @@ a { color: var(--color-primary); text-decoration: none; }
 #top .hero__actions { gap: 10px; }
 #top .hero__actions .btn { padding-left: 20px; padding-right: 20px; flex: 1 1 auto; justify-content: center; }
 .lightbox__image { max-width: 90vw; max-height: 85vh; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); }
+.lightbox__video { max-width: 90vw; max-height: 85vh; border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); background: #000; }
+.lightbox__image[hidden], .lightbox__video[hidden] { display: none; }
 .lightbox__close, .lightbox__nav {
   position: absolute;
   background: rgba(255,255,255,0.12);

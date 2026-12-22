@@ -94,7 +94,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="/css/site.css?v=2" />
+  <link rel="stylesheet" href="/css/site.css?v=3" />
   <link rel="stylesheet" href="/css/sections.css" />
   <link rel="preload" as="image" href="https://images.jdmagicbox.com/v2/comp/bangalore/v7/080pxx80.xx80.240123122051.z9v7/catalogue/new-sanju-designer-boutique-yelahanka-bangalore-tailors-aosk7fw5z.jpg" />
   
@@ -129,6 +129,14 @@
     .hero__tile--qr { background-color: #fff; background-size: contain; cursor: zoom-in; }
     .hero__tile--logo { background-color: #f5f3ef; background-size: contain; }
     #top .hero__tile { cursor: zoom-in; }
+    /* Hero video tiles: poster + play button, the video opens in the lightbox */
+    #top .hero__tile--video { cursor: pointer; position: relative; overflow: hidden; width: 100%; border: 0; padding: 0; margin: 0; font: inherit; color: #fff; background-color: #1f2937; background-size: cover; background-position: center; }
+    .hero__tile--video::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.45), rgba(0,0,0,0) 45%); pointer-events: none; }
+    .hero__play { position: absolute; left: 50%; top: 50%; z-index: 1; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.94); color: var(--color-primary); box-shadow: 0 6px 18px rgba(0,0,0,.35); transform: translate(-50%, -50%); transition: transform .15s; }
+    .hero__play svg { width: 26px; height: 26px; margin-left: 3px; }
+    .hero__tile--video:hover .hero__play, .hero__tile--video:focus-visible .hero__play { transform: translate(-50%, -50%) scale(1.08); }
+    .hero__vtime { position: absolute; right: 8px; bottom: 8px; z-index: 1; padding: 2px 7px; border-radius: 6px; background: rgba(0,0,0,.6); font-size: .75rem; font-weight: 600; line-height: 1.4; }
+    @media (max-width: 640px) { .hero__play { width: 46px; height: 46px; } .hero__play svg { width: 22px; height: 22px; } }
     .badge--open { color: #15803d !important; } .badge--open .dot { background: #15803d; }
     .badge--closed .dot { background: #b91c1c; }
     .icon--wa { width: 1.5em; height: 1.5em; flex: none; display: inline-block; vertical-align: middle; }
@@ -213,7 +221,7 @@
     </div>
     <div class="hero__collage reveal">
       
-        <div class="hero__tile hero__tile--0" tabindex="0" role="img" aria-label="Blouse stitching and tailoring at New Sanju Designer Boutique, Bhartiya City" style="background-image:url('https://images.jdmagicbox.com/v2/comp/bangalore/v7/080pxx80.xx80.240123122051.z9v7/catalogue/new-sanju-designer-boutique-yelahanka-bangalore-tailors-aosk7fw5z.jpg')"></div><a class="hero__tile hero__tile--1 hero__tile--qr" href="/images/paytm-qr.jpg" target="_blank" rel="noopener" aria-label="Paytm UPI QR code - tap to open full size" style="background-image:url('/images/paytm-qr.jpg')"></a><div class="hero__tile hero__tile--2 hero__tile--logo" tabindex="0" role="img" aria-label="Sanju's Boutique logo" style="background-image:url('/images/logo-tile.jpg')"></div>
+        <div class="hero__tile hero__tile--0" tabindex="0" role="img" aria-label="Blouse stitching and tailoring at New Sanju Designer Boutique, Bhartiya City" style="background-image:url('https://images.jdmagicbox.com/v2/comp/bangalore/v7/080pxx80.xx80.240123122051.z9v7/catalogue/new-sanju-designer-boutique-yelahanka-bangalore-tailors-aosk7fw5z.jpg')"></div><button type="button" class="hero__tile hero__tile--1 hero__tile--video" data-video="/videos/sanjus-boutique-short.mp4" aria-label="Play video: Sanju's Boutique in 30 seconds" style="background-image:url('/images/video-short-poster.jpg')"><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="hero__vtime" aria-hidden="true">0:30</span></button><button type="button" class="hero__tile hero__tile--2 hero__tile--video" data-video="/videos/sanjus-boutique-tour.mp4" aria-label="Play video: tour of Sanju's Designer Boutique, 1 minute 19 seconds" style="background-image:url('/images/video-tour-poster.jpg')"><span class="hero__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="hero__vtime" aria-hidden="true">1:19</span></button>
       
     </div>
   </div>
@@ -359,6 +367,7 @@
   <button class="lightbox__nav lightbox__prev" id="lightbox-prev" aria-label="Previous"><svg class="icon icon--rotate90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
 </button>
   <img class="lightbox__image" id="lightbox-image" src="" alt="" />
+  <video class="lightbox__video" id="lightbox-video" controls playsinline preload="none" hidden></video>
   <button class="lightbox__nav lightbox__next" id="lightbox-next" aria-label="Next"><svg class="icon icon--rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
 </button>
 </div>
@@ -902,7 +911,7 @@ Night Gown Retailers</span>
 
 
 <script src="/js/booking.js"></script>
-<script src="/js/site.js?v=3"></script>
+<script src="/js/site.js?v=4"></script>
 
 </body>
 </html>
