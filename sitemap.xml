@@ -2,8 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sanjusboutique.com/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <image:image><image:loc>https://sanjusboutique.com/images/og-image.jpg</image:loc></image:image>
-    <image:image><image:loc>https://sanjusboutique.com/images/logo-full.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sanjusboutique.com/blouse-stitching/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://sanjusboutique.com/images/blouse-stitching.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sanjusboutique.com/salwar-suit-stitching/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://sanjusboutique.com/images/salwar-suit-stitching.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://sanjusboutique.com/alterations/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <image:image><image:loc>https://sanjusboutique.com/images/alterations.jpg</image:loc></image:image>
   </url>
 </urlset>

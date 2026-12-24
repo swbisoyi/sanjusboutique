@@ -74,6 +74,13 @@
     if (window.parent === window && id) history.replaceState(null, '', '#' + id);
   });
 
+  // Arriving from another page with a section in the address (/#prices): go straight to it once everything has loaded
+  window.addEventListener('load', () => {
+    let target = null;
+    try { target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (err) { /* odd hash: stay at the top */ }
+    if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+  });
+
   // Reveal-on-scroll
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && revealEls.length) {
